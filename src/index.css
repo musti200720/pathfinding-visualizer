@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #0f172a;
+  color: #f1f5f9;
+  font-family: 'Segoe UI', sans-serif;
+  overflow-x: hidden;
+  user-select: none;
+}
+
+/* ── Visited Node Animation ─────────────────────────────── */
+.node-visited {
+  animation: visitedAnimation 0.5s ease forwards;
+  background-color: #1d4ed8;
+}
+
+@keyframes visitedAnimation {
+  0% {
+    transform: scale(0.2);
+    background-color: #7c3aed;
+    border-radius: 50%;
+  }
+  50% {
+    transform: scale(1.15);
+    background-color: #2563eb;
+    border-radius: 4px;
+  }
+  100% {
+    transform: scale(1);
+    background-color: #1d4ed8;
+    border-radius: 4px;
+  }
+}
+
+/* ── Shortest Path Animation ────────────────────────────── */
+.node-path {
+  animation: pathAnimation 0.45s ease forwards;
+  background-color: #fcd34d;
+}
+
+@keyframes pathAnimation {
+  0% {
+    transform: scale(0.3) rotate(-10deg);
+    background-color: #fbbf24;
+  }
+  50% {
+    transform: scale(1.25) rotate(5deg);
+    background-color: #f59e0b;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    background-color: #fcd34d;
+  }
+}
+
+/* ── Wall Animation ─────────────────────────────────────── */
+.node-wall {
+  animation: wallAnimation 0.2s ease forwards;
+  background-color: #334155;
+}
+
+@keyframes wallAnimation {
+  0%   { transform: scale(0.5); }
+  70%  { transform: scale(1.1); }
+  100% { transform: scale(1.0); }
+}
+
+/* ── Maze Wall Animation ─────────────────────────────────── */
+.node-maze {
+  animation: mazeAnimation 0.08s ease forwards;
+}
+
+@keyframes mazeAnimation {
+  0%   { transform: scale(0.4); background-color: #475569; }
+  100% { transform: scale(1.0); background-color: #334155; }
+}
+
+/* ── Start Node Pulse ────────────────────────────────────── */
+.node-start-pulse {
+  animation: startPulse 2s ease infinite;
+}
+
+@keyframes startPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7); }
+  70%  { box-shadow: 0 0 0 6px rgba(52, 211, 153, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+}
+
+/* ── Scrollbar ───────────────────────────────────────────── */
+::-webkit-scrollbar       { width: 6px; }
+::-webkit-scrollbar-track { background: #1e293b; }
+::-webkit-scrollbar-thumb { background: #475569; border-radius: 3px; }
